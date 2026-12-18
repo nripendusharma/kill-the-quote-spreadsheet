@@ -1,5 +1,5 @@
 """
-Builds the fabricated demo dataset for "Kill the Quote Spreadsheet".
+Builds the fabricated dataset for Quote Desk.
 
 Outputs (all fictional companies and people):
   rfx.json                    the buyer's RFx: 30 corrugated lines, questionnaire, terms, assumptions
@@ -138,7 +138,7 @@ C_MISSING = {"L09", "L23", "L29"}
 D_MISSING = {"L25", "L26"}
 D_CORRECTED = "L18"          # printed price struck through, new price handwritten
 C_ALTERNATE = "L14"          # also offers a lower-GSM alternate
-E_PER_KG = {3: 38.0, 5: 42.0}  # straight from the brief's email
+E_PER_KG = {3: 38.0, 5: 42.0}  # vendor E's per-kg email quote
 
 truth = {v: {} for v in VENDORS}   # normalised Rs/pc ex-GST, plus how it was stated
 for l in lines:

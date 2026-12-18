@@ -1,4 +1,4 @@
-# Kill the Quote Spreadsheet: what I decided, and what I left out
+# Quote Desk: what I decided, and what I left out
 
 **One sentence:** a buyer drafts an RFx with a co-pilot, five vendors reply however they like, and the system reads every reply into one comparison where every number carries its source, its conversion and its confidence, so a buyer can defend a Rs 4 crore award to their VP.
 
@@ -10,7 +10,7 @@
 4. **Trust the documents, not the vendor's say-so.** Qualification is checked against what was attached: Pacific Fibre says "ISO certified", the attached certificate expired in March. *Why:* the VP's question ("only vendors who cleared the questionnaire") is only as good as that check.
 5. **Corrugated packaging as the category.** It has the hardest honest unit problem: "Rs 42/kg for the 5-ply" can only be compared once you compute each box's board weight from its dimensions and GSM. *Why:* it forces the system to know the domain, not just parse text.
 6. **Measured, not claimed.** I fabricated the dataset, so I know the right answer for every cell. The scorecard shows how many cells the reader got right, how many errors the review gate caught, and how many slipped through as trusted. *Why:* "would a buyer act on this?" deserves a number.
-7. **Streamlit over a polished front end.** 48 hours went into the AI loops and the edge cases, which is what the brief said it cares about.
+7. **Streamlit over a polished front end.** The time went into the AI loops and the edge cases, where the real risk sits.
 
 ## What I deliberately left out
 
@@ -18,10 +18,10 @@ Real email in and out (stubbed; the inbox is seeded), vendor portal and logins, 
 
 ## The better problem
 
-The brief prices the pain at three days of retyping. But "nine days" is mostly the back-and-forth that follows: chasing the vendor who skipped three lines, asking what "same as last year" means, asking how freight is charged. Once the system knows exactly what is ambiguous, it can **draft every clarification to every vendor on day one**, in one email per vendor. The bigger win is not faster reading; it is **one round of clarification instead of four**. The review queue already does a small version of this.
+The obvious pain is three days of retyping quotes. But most of the nine days from first reply to award is the back-and-forth that follows: chasing the vendor who skipped three lines, asking what "same as last year" means, asking how freight is charged. Once the system knows exactly what is ambiguous, it can **draft every clarification to every vendor on day one**, in one email per vendor. The bigger win is not faster reading; it is **one round of clarification instead of four**. The review queue already does a small version of this.
 
 ## What I would measure in production
 
 Share of cells auto-trusted; reading accuracy by format (photo vs PDF vs prose); buyer override rate (a rising rate means the reader is drifting); clarification rounds per RFx; days from last reply to award.
 
-*Built with Claude Code. Live model: Claude Sonnet 5.5 (the stored demo readings and both accuracy runs were made with Claude Opus 5.5). All companies, people and prices are fictional.*
+*Built with Claude Code. Live model: Claude Sonnet 5.5 (the stored readings and both accuracy runs were made with Claude Opus 5.5). All companies, people and prices are fictional.*

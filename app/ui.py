@@ -140,7 +140,7 @@ def steps(items):
 
 
 def footer():
-    md("<div class='foot'>Prototype for a product assignment. Every company, person and price is fictional. "
+    md("<div class='foot'>Quote Desk prototype. Every company, person and price is fictional. "
        "Vendor emails are simulated; reading, reasoning and analysis are live model calls.</div>")
 
 

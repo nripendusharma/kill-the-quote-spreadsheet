@@ -1,6 +1,6 @@
-# Kill the Quote Spreadsheet
+# Quote Desk
 
-Take-home prototype: an AI co-pilot drafts an RFx, five vendors reply in whatever shape they like
+Prototype: an AI co-pilot drafts an RFx, five vendors reply in whatever shape they like
 (Excel ignoring the template, letterhead PDF in USD, Word prose, an angled phone photo, a one-line email),
 and the system reads every reply into one comparison the buyer can interrogate in plain language,
 all the way to a defensible award.

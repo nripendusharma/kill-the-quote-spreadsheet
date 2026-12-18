@@ -1,4 +1,4 @@
-"""Kill the Quote Spreadsheet - RFx to defensible award, with the AI loops real and the uncertainty visible."""
+"""Quote Desk - RFx to defensible award, with the AI loops real and the uncertainty visible."""
 import io
 import json
 import re
@@ -49,7 +49,7 @@ if code and not st.session_state.get("authed"):
         # Streamlit's in-field "Press Enter to submit form" hint collides with the show-password eye; say it below instead.
         md("<style>[data-testid='stForm'] [data-testid='InputInstructions']{display:none}</style>")
         with st.form("signin", border=True):
-            pw = st.text_input("Passcode", type="password", placeholder="Enter the passcode from the email")
+            pw = st.text_input("Passcode", type="password", placeholder="Enter the passcode")
             if st.form_submit_button("Continue", type="primary", width="stretch"):
                 if pw == code:
                     st.session_state.authed = True
@@ -190,9 +190,9 @@ def howto(page):
         st.markdown("\n".join(f"{i}. {t}" for i, t in enumerate(GUIDE[page], 1)))
 
 
-@st.dialog("Reset the demo?")
+@st.dialog("Start over?")
 def reset_dialog():
-    st.markdown("This puts the whole demo back to its starting point:")
+    st.markdown("This puts everything back to its starting point:")
     st.markdown("- Vendor replies go back to the original five, as first read by the AI\n"
                 "- Your confirmed and corrected prices are cleared (back to **0 of 22** resolved)\n"
                 "- Emails, counter-offers, the award recommendation and the analyst chat are cleared\n"
@@ -227,7 +227,7 @@ def welcome_dialog():
                 "- Not sure what to do? The blue box on **Overview** always names the next step, and every page has a "
                 "**How to use this page** panel at the top.\n"
                 "- AI reading and answers are live, so some take up to a minute. Emails to vendors are simulated.\n"
-                "- Nothing here is permanent. **Reset demo** in the sidebar puts everything back.")
+                "- Nothing here is permanent. **Start over** in the sidebar puts everything back.")
     if st.button("Get started", type="primary", width="stretch"):
         st.rerun()
     st.caption("You can reopen this from **How to use** in the sidebar.")
@@ -253,7 +253,7 @@ def overview():
     md(f"<div class='sub'>Annual rate contract for the Bidadi plant. 30 lines across 3, 5 and 7-ply boxes, partitions and pads. "
        f"Five vendors replied, each in their own format. Last year this basket cost <b>{inr(ly_total())}</b>.</div>")
     if ss.pop("reset_done", False):
-        st.success("Demo reset. Replies are back to the original five, 0 of 22 prices resolved, and the emails, "
+        st.success("Started over. Replies are back to the original five, 0 of 22 prices resolved, and the emails, "
                    "recommendation, chat and audit trail are cleared.", icon=":material/restart_alt:")
     howto("overview")
 
@@ -1176,7 +1176,7 @@ with st.sidebar:
         a["freight_pct_if_extra"] = st.number_input("Freight % when 'extra'", value=float(a["freight_pct_if_extra"]), step=0.5)
         a["gst_pct"] = st.number_input("GST % on inclusive quotes", value=float(a["gst_pct"]), step=1.0)
     show_guide = st.button("How to use", icon=":material/help:", width="stretch")
-    show_reset = st.button("Reset demo", icon=":material/restart_alt:", width="stretch")
+    show_reset = st.button("Start over", icon=":material/restart_alt:", width="stretch")
     md("<div class='who'><div class='av'>AR</div><div><div class='nm'>Ananya Rao</div><div class='rl'>Category Buyer, Packaging</div></div></div>")
 
 comp = build_comp()  # assumptions may have changed in the sidebar
@@ -1186,5 +1186,5 @@ elif show_guide or not ss.get("seen_guide"):
     ss.seen_guide = True  # set before opening, so closing with the X doesn't bring it back
     welcome_dialog()
 if ss.pop("reset_toast", False):
-    st.toast("Demo reset. Everything is back to the start.", icon=":material/restart_alt:")
+    st.toast("Everything is back to the start.", icon=":material/restart_alt:")
 nav.run()
